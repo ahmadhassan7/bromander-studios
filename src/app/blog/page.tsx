@@ -543,7 +543,7 @@ export default function BlogPage() {
             </h2>
             
             <p className="text-xl text-white/80 mb-12 leading-relaxed">
-              Get the latest insights on AI, automation, and business innovation delivered straight to your inbox. Join 5,000+ subscribers.
+              Get the latest insights on AI, automation, and business innovation delivered straight to your inbox.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto mb-8">
