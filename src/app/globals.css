@@ -1,0 +1,266 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gradient-1: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+    --gradient-2: linear-gradient(135deg, #ff3333 0%, #ff6b6b 100%);
+    --gradient-3: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+    --gradient-4: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+    --accent-red: #ff3333;
+    --accent-blue: #00d4ff;
+    --accent-gold: #ffd700;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-black text-gray-100;
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-gradient-to-r from-white via-gray-300 to-white bg-clip-text text-transparent;
+  }
+
+  .gradient-text-gold {
+    @apply bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange-400 bg-clip-text text-transparent;
+  }
+
+  .gradient-text-red {
+    @apply bg-gradient-to-r from-red-400 via-red-500 to-orange-500 bg-clip-text text-transparent;
+  }
+
+  .gradient-text-blue {
+    @apply bg-gradient-to-r from-cyan-400 via-blue-500 to-blue-600 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10;
+  }
+
+  .glass-dark {
+    @apply backdrop-blur-xl bg-black/40 border border-white/10;
+  }
+
+  .btn-primary {
+    @apply px-8 py-4 bg-white text-black rounded-none font-bold hover:bg-gray-200 transition-all duration-300 uppercase tracking-wider;
+  }
+
+  .btn-secondary {
+    @apply px-8 py-4 border-2 border-white text-white rounded-none font-bold hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider;
+  }
+
+  .btn-accent {
+    @apply px-8 py-4 bg-gradient-to-r from-red-600 to-orange-600 text-white rounded-none font-bold hover:from-red-700 hover:to-orange-700 transition-all duration-300 uppercase tracking-wider;
+  }
+
+  .section-padding {
+    @apply px-6 py-24 md:py-32;
+  }
+
+  .container-custom {
+    @apply container mx-auto max-w-7xl;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-2 hover:shadow-2xl hover:shadow-white/10 transition-all duration-300;
+  }
+
+  .text-gradient-shine {
+    background: linear-gradient(110deg, #333 45%, #fff 50%, #333 55%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+  }
+
+  .border-gradient {
+    border-image: linear-gradient(90deg, #ff3333, #00d4ff, #ffd700) 1;
+  }
+}
+
+@layer utilities {
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+
+  .text-shadow-glow {
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+  }
+
+  .text-shadow-glow-red {
+    text-shadow: 0 0 30px rgba(255, 51, 51, 0.5);
+  }
+
+  .text-shadow-glow-blue {
+    text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+  }
+
+  .text-shadow-glow-gold {
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+  }
+}
+
+@keyframes shine {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.5s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s ease-out;
+}
+
+.animate-rotate {
+  animation: rotate 20s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  background: #000;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-black;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-red-600 to-orange-600 rounded-none;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply from-red-500 to-orange-500;
+}
+
+/* Blue gradient scrollbar for custom forms */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-slate-900/50 rounded-lg;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-blue-500 to-cyan-500 rounded-lg;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply from-blue-400 to-cyan-400;
+}
+
+/* Modern geometric patterns */
+.pattern-dots {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.pattern-grid {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
